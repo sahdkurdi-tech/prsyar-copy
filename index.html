@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پێشبڕکێی ڕەمەزان</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="ناوی_وێنەکە.png" type="image/png">
+    <link rel="stylesheet" href="style.css?v=3">
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <style>
+        /* چارەسەری کێشەی ئایکۆنەکان */
+        .fa,
+        .fas,
+        .fa-solid,
+        .fa-regular,
+        .far,
+        .fa-brands,
+        .fab {
+            font-family: "Font Awesome 6 Free" !important;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="app-wrapper">
+        <div class="glass-panel w-full rounded-3xl overflow-hidden relative text-white">
+
+            <div class="text-center p-6 pb-2 relative z-10">
+                <h1 class="text-3xl font-black drop-shadow-md flex items-center justify-center gap-3 text-amber-400">
+                    <i class="fa-solid fa-kaaba"></i> پێشبڕکێی خێزانی
+                </h1>
+            </div>
+
+            <div class="p-6 min-h-[500px] flex flex-col justify-center relative">
+
+                <div id="view-login" class="space-y-6 animate-fade-in">
+                    <div class="text-center space-y-2">
+                        <div
+                            class="avatar-circle w-24 h-24 mx-auto text-4xl border-2 border-amber-500/50 shadow-[0_0_30px_rgba(245,158,11,0.3)] flex items-center justify-center rounded-full bg-slate-900">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-200 mt-4">بەخێربێیت بۆ پێشبڕکێ</h2>
+                        <p class="text-slate-400 text-sm">ناوێک و پاسۆردێک بنووسە بۆ دەستپێکردن</p>
+                    </div>
+
+                    <div class="space-y-4 mt-6">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="username-login" placeholder="ناوەکەت (بێ بۆشایی)" class="text-right"
+                                style="direction: ltr;">
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fa-solid fa-key"></i>
+                            <input type="password" id="password-login" placeholder="پاسۆردێک دابنێ" class="text-right"
+                                style="direction: ltr;">
+                        </div>
+                    </div>
+
+                    <button onclick="handleEasyLogin()" id="btn-easy-login"
+                        class="btn-primary w-full py-4 text-lg shadow-xl">
+                        دەستپێکردن <i class="fa-solid fa-rocket mr-2"></i>
+                    </button>
+
+                    <p id="error-msg"
+                        class="text-red-400 text-center text-sm font-bold bg-red-900/20 p-3 rounded-xl border border-red-500/30 hidden mt-2">
+                    </p>
+
+                    <div class="mt-8 flex justify-center w-full">
+                        <a href="developer.html" target="_blank"
+                            class="group relative flex items-center gap-3 px-5 py-3 bg-slate-900/50 hover:bg-slate-800 border border-slate-700/50 hover:border-amber-500/50 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.2)] w-full max-w-[300px]"
+                            style="direction: ltr;">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-r from-amber-500/0 via-amber-500/5 to-amber-500/0 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-500">
+                            </div>
+                            <div
+                                class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-slate-900 transition-colors z-10 border border-amber-500/20 group-hover:border-transparent">
+                                <i class="fa-solid fa-code text-sm"></i>
+                            </div>
+                            <div class="text-left z-10 flex-grow">
+                                <span
+                                    class="block text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Developed
+                                    By</span>
+                                <span
+                                    class="block text-sm font-black text-slate-200 group-hover:text-white tracking-wide">SAAD
+                                    ABDULLAH</span>
+                            </div>
+                            <i
+                                class="fa-solid fa-angle-right text-slate-600 group-hover:text-amber-400 transition-colors z-10 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="view-lobby" class="hidden text-center space-y-6 animate-fade-in relative">
+
+                    <div class="absolute top-0 left-0 z-20">
+                        <button onclick="openProfileModal()"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition shadow-lg overflow-hidden group">
+                            <img id="header-avatar" src="" class="w-full h-full object-cover hidden">
+                            <i id="header-icon"
+                                class="fa-solid fa-user-gear group-hover:rotate-90 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <div class="relative mt-8">
+                        <div
+                            class="w-24 h-24 mx-auto rounded-full flex items-center justify-center overflow-hidden relative shadow-[0_0_25px_rgba(251,191,36,0.4)] border-2 border-amber-500/50">
+                            <img id="lobby-avatar" src="" class="w-full h-full object-cover hidden">
+                            <div id="lobby-icon"
+                                class="w-full h-full bg-slate-800 flex items-center justify-center text-4xl text-slate-400">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                        </div>
+
+                        <div id="name-display-area" class="mt-4">
+                            <h3 class="text-2xl font-bold text-white">
+                                بەخێربێیت <br>
+                                <span id="display-name"
+                                    class="text-amber-400 text-3xl mt-2 block font-black drop-shadow-lg">...</span>
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white/5 p-6 rounded-3xl border border-white/5 backdrop-blur-md relative overflow-hidden mt-6">
+                        <p class="text-gray-400 text-sm mb-2 relative z-10 uppercase tracking-widest">دۆخی پێشبڕکێ</p>
+                        <h2 id="status-text" class="text-2xl font-bold text-emerald-400 animate-pulse relative z-10">
+                            چاوەڕێی ئەدمینین...</h2>
+                        <div id="countdown" class="big-timer relative z-10 text-4xl font-black mt-2"></div>
+                    </div>
+
+                    <div class="mt-6 flex justify-center w-full">
+                        <a href="developer.html" target="_blank"
+                            class="relative inline-flex overflow-hidden rounded-2xl p-[2px] w-full max-w-[280px] group shadow-[0_0_15px_rgba(251,191,36,0.15)] hover:shadow-[0_0_25px_rgba(99,102,241,0.3)] transition-shadow duration-500">
+                            <span
+                                class="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#fbbf24_50%,transparent_100%)] group-hover:bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#818cf8_50%,transparent_100%)] transition-colors duration-500"></span>
+
+                            <div class="inline-flex h-full w-full items-center justify-between rounded-2xl bg-[#0f172a] px-4 py-3 backdrop-blur-3xl z-10 transition-all hover:bg-slate-800"
+                                style="direction: ltr;">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:text-indigo-400 group-hover:bg-indigo-500/10 transition-colors shadow-inner border border-amber-500/20 group-hover:border-indigo-500/20">
+                                        <i class="fa-solid fa-laptop-code"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <span
+                                            class="block text-[9px] text-slate-400 mb-0.5 tracking-[0.15em] uppercase font-semibold">System
+                                            Developer</span>
+                                        <span
+                                            class="block text-sm font-bold text-white drop-shadow-md tracking-wider">SAAD
+                                            ABDULLAH</span>
+                                    </div>
+                                </div>
+                                <i
+                                    class="fa-solid fa-angle-right text-slate-500 group-hover:text-white transition-colors ml-2"></i>
+                            </div>
+                        </a>
+                    </div>
+
+                    <button onclick="logout()"
+                        class="text-slate-500 hover:text-red-400 transition flex items-center justify-center gap-2 mx-auto text-sm bg-slate-900/50 px-6 py-2 rounded-full border border-white/5 mt-4">
+                        <i class="fa-solid fa-sign-out-alt"></i> چوونە دەرەوە
+                    </button>
+                </div>
+
+                <div id="view-quiz" class="hidden flex flex-col h-full animate-fade-in">
+
+                    <div id="timer-text"
+                        class="text-center text-5xl font-black text-amber-400 mb-4 drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] font-mono h-14">
+                    </div>
+
+                    <div
+                        class="w-full h-4 bg-slate-800/50 rounded-full overflow-hidden mb-8 relative shadow-inner border border-white/5">
+                        <div id="time-bar"
+                            class="timer-bar-fill h-full bg-gradient-to-r from-amber-500 to-orange-600 w-full rounded-full shadow-[0_0_20px_rgba(245,158,11,0.4)]">
+                        </div>
+                    </div>
+
+                    <div class="flex-grow flex flex-col justify-center">
+                        <div
+                            class="bg-slate-800/50 p-8 rounded-3xl border border-white/10 shadow-2xl mb-8 relative overflow-hidden backdrop-blur-sm">
+                            <span
+                                class="bg-amber-500/10 text-amber-400 text-xs px-3 py-1 rounded-full border border-amber-500/20 mb-3 inline-block font-bold">پرسیار</span>
+                            <h2 id="q-text"
+                                class="question-text text-2xl md:text-3xl font-bold leading-relaxed text-right text-white drop-shadow-sm">
+                            </h2>
+                        </div>
+
+                        <div id="opts-container" class="w-full">
+                        </div>
+
+                        <div class="mt-6 w-full flex justify-center">
+                            <a href="developer.html" target="_blank"
+                                class="group flex items-center overflow-hidden rounded-full bg-slate-900/80 backdrop-blur-sm border border-slate-700/80 hover:border-cyan-500/60 shadow-lg transition-all duration-300 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:-translate-y-0.5"
+                                style="direction: ltr;">
+                                <div
+                                    class="bg-slate-800/80 px-3 py-2 flex items-center justify-center border-r border-slate-700/80 group-hover:border-cyan-500/30 transition-colors">
+                                    <i class="fa-solid fa-terminal text-cyan-400 group-hover:animate-pulse text-xs"></i>
+                                </div>
+                                <div class="px-4 py-2 flex flex-col justify-center">
+                                    <span
+                                        class="text-[8px] text-slate-400 uppercase tracking-[0.2em] leading-none mb-1 font-semibold">Developed
+                                        By</span>
+                                    <span
+                                        class="text-[11px] font-bold text-cyan-400 group-hover:text-cyan-300 leading-none tracking-wider">SAAD
+                                        ABDULLAH</span>
+                                </div>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="view-results" class="hidden text-center space-y-6 animate-fade-in">
+                    <div class="relative inline-block mt-4">
+                        <div class="absolute inset-0 bg-amber-500/20 blur-3xl rounded-full"></div>
+                        <i
+                            class="fa-solid fa-trophy text-7xl text-amber-400 drop-shadow-[0_0_25px_rgba(251,191,36,0.5)] animate-bounce relative z-10"></i>
+                    </div>
+
+                    <h2 class="text-3xl font-black text-white">ئەنجامی کۆتایی</h2>
+
+                    <div
+                        class="bg-slate-900/50 rounded-3xl p-2 overflow-hidden border border-white/10 max-h-[400px] overflow-y-auto custom-scroll shadow-inner">
+                        <div id="leaderboard" class="divide-y divide-white/5"></div>
+                    </div>
+
+                    <button onclick="goToLobbyManual()" class="btn-secondary w-full py-3 rounded-full text-sm mt-4">
+                        <i class="fa-solid fa-hourglass-half mr-1"></i> چوونە لۆبی
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal-overlay hidden">
+        <div class="modal-content relative animate-fade-in bg-slate-900 border border-slate-700">
+            <button onclick="closeProfileModal()"
+                class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-2xl font-bold text-white mb-8 text-center border-b border-white/5 pb-4">دەستکاری پڕۆفایل
+            </h3>
+
+            <div class="space-y-6 p-6">
+                <div class="flex flex-col items-center gap-4">
+                    <div class="relative w-28 h-28 rounded-full bg-slate-800 border-2 border-dashed border-slate-600 flex items-center justify-center overflow-hidden group cursor-pointer hover:border-amber-500 transition shadow-lg"
+                        onclick="document.getElementById('file-input').click()">
+                        <img id="preview-avatar" src="" class="w-full h-full object-cover hidden">
+                        <i id="preview-icon"
+                            class="fa-solid fa-camera text-4xl text-slate-500 group-hover:text-amber-500 transition"></i>
+                        <div
+                            class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition backdrop-blur-[2px]">
+                            <span class="text-xs text-white font-bold"><i
+                                    class="fa-solid fa-upload block text-lg mb-1"></i>گۆڕین</span>
+                        </div>
+                    </div>
+                    <input type="file" id="file-input" class="hidden" accept="image/*" onchange="previewImage(this)">
+                    <span class="text-xs text-slate-500">کلیک لە بازنەکە بکە بۆ گۆڕینی وێنە</span>
+                </div>
+
+                <div>
+                    <label class="text-xs text-slate-400 mb-2 block text-right">ناوی سیانی</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user-pen"></i>
+                        <input type="text" id="edit-name-input" placeholder="ناوەکەت لێرە بنووسە" class="text-right">
+                    </div>
+                </div>
+
+                <button onclick="saveProfile()" id="btn-save-profile"
+                    class="btn-primary w-full py-3 mt-2 shadow-lg active:scale-95">
+                    <span>سەیڤکردن</span> <i class="fa-solid fa-check ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js?v=2"></script>
+
+    <script>
+        function goToLobbyManual() {
+            document.getElementById('view-results').classList.add('hidden');
+            document.getElementById('view-lobby').classList.remove('hidden');
+        }
+    </script>
+</body>
+
+</html>

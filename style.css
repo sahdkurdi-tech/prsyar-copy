@@ -1,0 +1,369 @@
+/* =========================================
+   1. فۆنت و بنچینە
+   ========================================= */
+@font-face {
+    font-family: 'NRT';
+    src: url('NRT-Reg.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    font-family: 'NRT', sans-serif !important;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+:root {
+    --bg-deep: #050b14;
+    --glass-surface: rgba(20, 30, 48, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --gold-primary: #ffd700;
+    --gold-gradient: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+    --gold-glow: 0 0 20px rgba(255, 215, 0, 0.3);
+    --success: #00e676;
+    --danger: #ff1744;
+    --text-light: #ffffff;
+    --text-dim: #94a3b8;
+}
+
+/* =========================================
+   2. لاشەی سایت
+   ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-deep);
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.15), transparent 40%),
+        url('https://www.transparenttextures.com/patterns/cubes.png');
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+body.admin-body {
+    display: block;
+    align-items: flex-start;
+    padding-bottom: 50px;
+    height: auto;
+    overflow-y: auto;
+}
+
+.fa, .fas, .fa-solid, .fa-regular, .far, .fa-brands, .fab {
+    font-family: "Font Awesome 6 Free" !important;
+}
+
+/* =========================================
+   3. کۆنتەینەر و گڵاس
+   ========================================= */
+.app-wrapper { 
+    width: 100%; 
+    max-width: 450px; 
+    padding: 20px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.container { 
+    width: 100%;
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.glass-panel {
+    background: var(--glass-surface);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    padding: 25px;
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   4. دوگمەکان
+   ========================================= */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+button:active { transform: scale(0.96); }
+button:disabled { opacity: 0.8; cursor: not-allowed; } /* Opacity کەمێک بەرزکرایەوە بۆ ئەوەی ڕەنگەکان دیاربن */
+
+.btn-primary {
+    background: var(--gold-gradient);
+    color: #000;
+    padding: 14px 24px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+    font-size: 1rem;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .btn-primary { width: auto; }
+    .btn-large { width: 100%; }
+    
+    .btn-primary:hover {
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        transform: translateY(-2px);
+    }
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-dim);
+    padding: 10px 20px;
+}
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.btn-danger {
+    background: rgba(255, 23, 68, 0.1);
+    border: 1px solid rgba(255, 23, 68, 0.2);
+    color: #ff8a80;
+    padding: 10px 20px;
+}
+
+.btn-icon {
+    width: 40px; height: 40px;
+    padding: 0;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-dim);
+    flex-shrink: 0;
+}
+
+.btn-large { width: 100%; padding: 18px; font-size: 1.1rem; border-radius: 16px; }
+
+/* =========================================
+   5. خانەکان (Inputs)
+   ========================================= */
+input, select, textarea {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: white;
+    width: 100%;
+    font-size: 16px;
+}
+input:focus { border-color: var(--gold-primary); background: rgba(0, 0, 0, 0.5); }
+
+/* =========================================
+   6. بەشە تایبەتەکانی ئەدمین و یاری
+   ========================================= */
+.admin-nav {
+    background: rgba(20, 30, 48, 0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky; top: 0; z-index: 50;
+    padding: 15px 0; margin-bottom: 20px;
+}
+
+.q-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px; padding: 12px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+}
+
+.q-number {
+    width: 35px; height: 35px; background: rgba(0,0,0,0.3);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    color: var(--gold-primary); font-weight: 900;
+    flex-shrink: 0;
+}
+
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 15px;
+}
+.modal-content {
+    background: #0f172a;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    width: 100%; max-width: 500px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    overflow: hidden; 
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+.hidden { display: none !important; }
+.text-gold { color: var(--gold-primary); }
+.text-green { color: var(--success); }
+
+/* =========================================
+   7. ستایلی تایبەتی پرسیار و وەڵام (Corrected)
+   ========================================= */
+   
+.quiz-opt-btn {
+    width: 100%;
+    text-align: right;
+    /* !important لابرا بۆ ئەوەی ڕەنگەکان بگۆڕێن */
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover تەنها بۆ کۆمپیوتەر */
+@media (hover: hover) {
+    .quiz-opt-btn:hover:not(:disabled) {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: #ffd700;
+        color: white;
+        transform: translateX(-5px);
+    }
+}
+
+.quiz-opt-btn:active:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scale(0.98);
+}
+
+/* --- وەڵامی ڕاست (سەوز) --- */
+/* بەکارهێنانی button. بۆ ئەوەی هێزی زیاتر بێت لە کلاسە سەرەکییەکان */
+button.quiz-correct {
+    background-color: rgba(16, 185, 129, 0.3) !important;
+    border: 2px solid #10b981 !important;
+    color: white !important;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4) !important;
+    opacity: 1 !important;
+}
+
+/* --- وەڵامی هەڵە (سوور) --- */
+button.quiz-wrong {
+    background-color: rgba(239, 68, 68, 0.3) !important;
+    border: 2px solid #ef4444 !important;
+    color: white !important;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4) !important;
+    opacity: 1 !important;
+}
+
+/* --- ئەوانەی هەڵنەبژێردراون --- */
+button.quiz-dim {
+    opacity: 0.3 !important;
+    filter: grayscale(1);
+    background-color: rgba(0,0,0,0.3) !important;
+    border-color: transparent !important;
+    cursor: default !important;
+}
+
+/* =========================================
+   8. ڕێکخستنی مۆبایل (Mobile Responsiveness)
+   ========================================= */
+
+@media (max-width: 768px) {
+    body { background-attachment: fixed; align-items: flex-start; }
+    .app-wrapper { padding: 10px; padding-top: 15px; min-height: 100vh; }
+    .glass-panel { padding: 20px 15px; border-radius: 20px; }
+    h1 { font-size: 1.5rem !important; }
+    h2 { font-size: 1.3rem !important; }
+    h3 { font-size: 1.1rem !important; }
+    .quiz-opt-btn { padding: 15px; font-size: 0.95rem; }
+    .admin-nav .container { flex-direction: column; gap: 15px; text-align: center; }
+    .admin-nav .btn-secondary { width: 100%; justify-content: center; }
+    .grid-cols-2 { grid-template-columns: 1fr 1fr; }
+    #form-title { font-size: 1.2rem; }
+    .q-item { padding: 10px; }
+    .q-item h4 { font-size: 0.95rem; }
+    .modal-content { max-height: 80vh; width: 95%; }
+    .avatar-circle { width: 80px; height: 80px; font-size: 2rem; }
+}
+
+@media (max-width: 380px) {
+    h1 { font-size: 1.3rem !important; }
+    .btn-primary { padding: 12px 15px; font-size: 0.9rem; }
+    .quiz-opt-btn { padding: 12px; font-size: 0.9rem; }
+}
+
+#modal-content { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+#modal-content::-webkit-scrollbar { width: 4px; }
+#modal-content::-webkit-scrollbar-thumb { background-color: rgba(255, 215, 0, 0.2); }
+
+/* =========================================
+   ئەنیمەیشنی دەرکەوتنی خاڵەکان (Bonus Animation)
+   ========================================= */
+@keyframes floatUpFade {
+    0% { opacity: 0; transform: translateY(-50%) scale(0.5); }
+    20% { opacity: 1; transform: translateY(-80%) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-180%) scale(1); }
+}
+
+.score-popup {
+    position: absolute;
+    left: 20px; /* لەلای چەپی دوگمەکە دەردەکەوێت */
+    top: 50%;
+    color: #10b981; /* ڕەنگی سەوزی درەوشاوە */
+    font-weight: 900;
+    font-size: 2rem;
+    font-family: monospace !important;
+    text-shadow: 0px 0px 15px rgba(16, 185, 129, 0.8);
+    animation: floatUpFade 1.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* =========================================
+   دەستکاری قەبارەی فۆنتی پرسیار (#q-text)
+   ========================================= */
+
+/* ١. بۆ شاشەی گەورە (لاپتۆپ و کۆمپیوتەر) */
+#q-text {
+    font-size: 18px !important; /* ژمارەکە کەم بکە بۆ بچوکتر، زیاد بکە بۆ گەورەتر */
+    line-height: 1.5 !important;
+}
+
+/* ٢. بۆ شاشەی بچووک (مۆبایل) */
+@media (max-width: 768px) {
+    #q-text {
+        font-size: 16px !important; /* قەبارەی مۆبایل */
+        line-height: 1.4 !important;
+        margin-bottom: 15px !important;
+    }
+}

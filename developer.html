@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گەشەپێدەری سیستم - سەعد عبداللە</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* فۆنتی کوردی */
+        @font-face {
+            font-family: 'NRT';
+            src: url('NRT-Reg.ttf') format('truetype');
+        }
+
+        * {
+            font-family: 'NRT', sans-serif !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* چارەسەری کێشەی ئایکۆنەکان (ئاسایی و براندەکان) */
+        .fa,
+        .fas,
+        .fa-solid,
+        .fa-regular,
+        .far {
+            font-family: "Font Awesome 6 Free" !important;
+        }
+
+        .fa-brands,
+        .fab {
+            font-family: "Font Awesome 6 Brands" !important;
+        }
+
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* باکگراوندی ڕووناکی (گڵۆپەکان) */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .glow-1 {
+            top: -10%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: #4f46e5;
+        }
+
+        .glow-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: #c026d3;
+        }
+
+        .glow-3 {
+            top: 40%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: #0ea5e9;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(30px, 50px) scale(1.1);
+            }
+        }
+
+        /* تایبەتمەندی شووشەیی (Glass) */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ئەنیمەیشنی هاتنە ژوورەوە */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUpAnim 0.8s forwards cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeUpAnim {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+
+        .delay-200 {
+            animation-delay: 200ms;
+        }
+
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+
+        .delay-400 {
+            animation-delay: 400ms;
+        }
+
+        /* تێکستی جوڵاو تایپکردن */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: #38bdf8;
+            vertical-align: middle;
+            margin-right: 4px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen relative selection:bg-cyan-500/30 selection:text-cyan-200 antialiased">
+
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+    <div class="glow-orb glow-3"></div>
+
+    <div class="absolute top-6 right-6 z-50 fade-up">
+        <a href="index.html"
+            class="group flex items-center gap-2 px-4 py-2 bg-slate-800/50 hover:bg-slate-700/80 backdrop-blur-md border border-slate-600/50 rounded-full text-sm text-slate-300 hover:text-white transition-all duration-300 shadow-lg hover:shadow-cyan-500/20">
+            <i class="fa-solid fa-arrow-right group-hover:-translate-x-1 transition-transform"></i>
+            <span>گەڕانەوە بۆ یاری</span>
+        </a>
+    </div>
+
+    <div class="fixed bottom-6 left-6 z-50 flex flex-col gap-4 fade-up delay-400">
+
+        <a href="tel:07504812157"
+            class="relative group flex items-center justify-center w-14 h-14 bg-[#f97316] text-white rounded-full text-2xl shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:scale-110 transition-transform duration-300">
+            <span class="absolute inset-0 rounded-full bg-[#f97316] animate-ping opacity-40"></span>
+            <i class="fa-solid fa-phone-flip relative z-10"></i>
+
+            <div
+                class="absolute right-full mr-4 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-slate-800 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-slate-700">
+                پەیوەندی ڕاستەوخۆ
+            </div>
+        </a>
+
+        <a href="https://wa.me/9647504812157" target="_blank"
+            class="relative group flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full text-3xl shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform duration-300">
+            <i class="fa-brands fa-whatsapp relative z-10"></i>
+
+            <div
+                class="absolute right-full mr-4 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-slate-800 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-slate-700">
+                نامە بنێرە لە وەتسئەپ
+            </div>
+        </a>
+
+        <a href="https://t.me/saadasalih" target="_blank"
+            class="relative group flex items-center justify-center w-14 h-14 bg-[#0088cc] text-white rounded-full text-3xl shadow-[0_0_20px_rgba(0,136,204,0.4)] hover:scale-110 transition-transform duration-300">
+            <i class="fa-brands fa-telegram relative z-10"></i>
+
+            <div
+                class="absolute right-full mr-4 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-slate-800 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-slate-700">
+                بەستنەوە بە تێلیگرام
+            </div>
+        </a>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 py-20 lg:py-24 relative z-10">
+
+        <div class="flex flex-col items-center text-center fade-up">
+            <div class="relative group mb-6">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-cyan-400 via-indigo-500 to-purple-500 rounded-full blur-xl opacity-50 group-hover:opacity-80 transition-opacity duration-500">
+                </div>
+                <div
+                    class="relative w-32 h-32 rounded-full p-1 bg-gradient-to-b from-slate-700 to-slate-900 border border-slate-600/50 shadow-2xl flex items-center justify-center overflow-hidden">
+                    <i
+                        class="fa-solid fa-user-astronaut text-6xl text-slate-300 group-hover:text-cyan-300 transition-colors duration-500 group-hover:scale-110"></i>
+                </div>
+                <span class="absolute bottom-1 right-1 flex h-6 w-6">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span
+                        class="relative inline-flex rounded-full h-6 w-6 bg-green-500 border-2 border-slate-900 items-center justify-center tooltip-trigger"></span>
+                </span>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-black mb-3 tracking-wide">
+                <span
+                    class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent drop-shadow-lg">
+                    سەعد عبداللە ساڵح
+                </span>
+            </h1>
+
+            <div class="text-xl md:text-2xl font-bold text-slate-300 mb-6 h-8 flex items-center justify-center">
+                <span id="typewriter-text" class="text-cyan-400"></span><span class="typewriter-cursor"></span>
+            </div>
+
+            <p class="max-w-2xl text-slate-400 leading-relaxed text-sm md:text-base px-4">
+                گەشەپێدەرێکی خولیای تەکنەلۆژیا، ئامانجم دروستکردنی سیستەم و وێبسایتی خێرا، پارێزراو و خاوەن دیزاینێکی
+                بێوێنەیە کە چارەسەری کێشەکان بکات و ئەزموونێکی نایاب بە بەکارهێنەر ببەخشێت.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 fade-up delay-100">
+            <div
+                class="glass-card rounded-3xl p-6 text-center group hover:-translate-y-1 transition-transform duration-300">
+                <div class="text-3xl font-black text-white mb-1 counter" data-target="10">0</div>
+                <div class="text-xs text-slate-400 font-semibold tracking-wider">پڕۆژەی تەواوکراو</div>
+            </div>
+            <div
+                class="glass-card rounded-3xl p-6 text-center group hover:-translate-y-1 transition-transform duration-300">
+                <div class="text-3xl font-black text-cyan-400 mb-1 counter" data-target="10">0</div>
+                <div class="text-xs text-slate-400 font-semibold tracking-wider">کڕیاری دڵخۆش</div>
+            </div>
+            <div
+                class="glass-card rounded-3xl p-6 text-center group hover:-translate-y-1 transition-transform duration-300">
+                <div class="text-3xl font-black text-indigo-400 mb-1 counter" data-target="3">0</div>
+                <div class="text-xs text-slate-400 font-semibold tracking-wider">ساڵ ئەزموون</div>
+            </div>
+            <div
+                class="glass-card rounded-3xl p-6 text-center group hover:-translate-y-1 transition-transform duration-300">
+                <div class="text-3xl font-black text-purple-400 mb-1 counter" data-target="100">0</div>
+                <div class="text-xs text-slate-400 font-semibold tracking-wider">پاراستن & خێرایی</div>
+            </div>
+        </div>
+
+        <div class="mt-20 fade-up delay-200">
+            <h3 class="text-2xl font-bold text-center mb-10 text-white flex items-center justify-center gap-3">
+                <i class="fa-solid fa-layer-group text-indigo-400"></i> خزمەتگوزارییەکانم
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div
+                    class="glass-card p-8 rounded-3xl group hover:border-cyan-500/50 hover:bg-slate-800/60 transition-all duration-500 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl group-hover:bg-cyan-500/20 transition-colors">
+                    </div>
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-2xl mb-6 shadow-inner border border-cyan-500/20 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 relative z-10">دروستکردنی سیستەم و وێبسایت</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed relative z-10">بنیاتنانی سیستەمی ئیداری، ژمێریاری،
+                        و کۆگا، لەگەڵ وێبسایتی تایبەت بە کۆمپانیاکان بە پێشکەوتوترین تەکنەلۆژیاکان.</p>
+                </div>
+
+                <div
+                    class="glass-card p-8 rounded-3xl group hover:border-purple-500/50 hover:bg-slate-800/60 transition-all duration-500 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-colors">
+                    </div>
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-2xl mb-6 shadow-inner border border-purple-500/20 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 relative z-10">ئەپڵیکەیشنی مۆبایل</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed relative z-10">گەشەپێدانی ئەپڵیکەیشنی خێرا و
+                        سەلامەت بۆ هەردوو سیستەمی Android و iOS بە شێوازێکی مۆدێرن و گونجاو.</p>
+                </div>
+
+                <div
+                    class="glass-card p-8 rounded-3xl group hover:border-amber-500/50 hover:bg-slate-800/60 transition-all duration-500 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl group-hover:bg-amber-500/20 transition-colors">
+                    </div>
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-6 shadow-inner border border-amber-500/20 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 relative z-10">براندینگ و دیزاین</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed relative z-10">دروستکردنی لۆگۆ، ناسنامەی بازرگانی،
+                        UI/UX ی وێبسایت، و دیزاینی پۆستەری سۆشیاڵ میدیا بە کوالێتی بەرز.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 text-center fade-up delay-300">
+            <div class="glass-card rounded-3xl p-8 md:p-12 inline-block w-full max-w-3xl relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-indigo-500/10 to-transparent"></div>
+                <h3 class="text-2xl font-bold text-white mb-2 relative z-10">پڕۆژەیەکت هەیە؟ با قسە بکەین</h3>
+                <p class="text-slate-400 text-sm mb-8 relative z-10">ئامادەم بۆ جێبەجێکردنی بیرۆکەکانت و گۆڕینیان بۆ
+                    واقیعێکی دیجیتاڵی سەرکەوتوو.</p>
+
+                <div class="flex flex-wrap justify-center gap-4 relative z-10">
+                    <a href="https://t.me/saadasalih" target="_blank"
+                        class="flex items-center gap-2 bg-[#0088cc]/10 hover:bg-[#0088cc] border border-[#0088cc]/30 text-[#0088cc] hover:text-white px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,136,204,0.4)] hover:-translate-y-1">
+                        <i class="fa-brands fa-telegram text-xl"></i>
+                        <span class="font-bold text-sm tracking-wide">تێلیگرام</span>
+                    </a>
+
+                    <a href="https://wa.me/9647504812157" target="_blank"
+                        class="flex items-center gap-2 bg-[#25D366]/10 hover:bg-[#25D366] border border-[#25D366]/30 text-[#25D366] hover:text-white px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:-translate-y-1">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span class="font-bold text-sm tracking-wide">وەتسئەپ</span>
+                    </a>
+
+                    <a href="tel:+9647504812157"
+                        class="flex items-center gap-2 bg-slate-700/50 hover:bg-slate-700 border border-slate-600 text-white px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                        <i class="fa-solid fa-phone text-lg"></i>
+                        <span class="font-bold text-sm tracking-wide text-left" style="direction: ltr;">+964 750 481
+                            2157</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="mt-16 text-center text-slate-500 text-xs font-semibold uppercase tracking-widest pb-8 fade-up delay-400">
+            &copy; 2026 SAAD ABDULLAH. ALL RIGHTS RESERVED.
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textElement = document.getElementById('typewriter-text');
+            const words = ["پەرەپێدەری سیستم و وێب", "دیزاینەری UI/UX", "دروستکەری ئەپڵیکەیشن"];
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeWriter() {
+                const currentWord = words[wordIndex];
+
+                if (isDeleting) {
+                    textElement.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    textElement.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typingSpeed = isDeleting ? 40 : 80;
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    typingSpeed = 2500;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                    typingSpeed = 500;
+                }
+
+                setTimeout(typeWriter, typingSpeed);
+            }
+            setTimeout(typeWriter, 1000);
+
+            const counters = document.querySelectorAll('.counter');
+            const observerOptions = { threshold: 0.5 };
+
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+
+                        let currentCount = 0;
+                        const updateCounter = () => {
+                            currentCount += increment;
+                            if (currentCount < target) {
+                                counter.innerText = Math.ceil(currentCount);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.innerText = target + "+";
+                            }
+                        };
+                        updateCounter();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+        });
+    </script>
+</body>
+
+</html>
